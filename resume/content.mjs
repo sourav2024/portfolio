@@ -116,6 +116,14 @@ export const resume = {
 
   additional: [
     {
+      name: "WinterCode",
+      descriptor: "Snowfall and winter color themes for VS Code",
+      link: "VS Code Marketplace",
+      href: "https://marketplace.visualstudio.com/items?itemName=sourav2024.wintercode",
+      text: "VS Code extension built only on supported APIs: a DOM-free canvas snow engine running in webviews (paused when hidden, low-power tier, reduced-motion aware) and three generated color themes checked for WCAG AA contrast. 65 unit and 10 VS Code integration tests.",
+      stack: "TypeScript, VS Code Extension API, Webviews, Canvas 2D, esbuild, node:test",
+    },
+    {
       name: "AI Vault",
       descriptor: "Offline-first document vault for Android",
       link: "Google Play",
@@ -142,6 +150,10 @@ export const resume = {
         { label: "scale-guard", href: "https://www.npmjs.com/package/scale-guard" },
         { label: "technical-seo-mcp", href: "https://www.npmjs.com/package/technical-seo-mcp" },
       ],
+    },
+    {
+      label: "VS Code extensions",
+      links: [{ label: "sourav2024.wintercode", href: "https://marketplace.visualstudio.com/items?itemName=sourav2024.wintercode" }],
     },
     {
       label: "Agent Skills",

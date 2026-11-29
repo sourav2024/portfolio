@@ -302,6 +302,50 @@ calls._
     },
   },
   {
+    slug: "wintercode",
+    kind: "tool",
+    architecture: {
+      title: "Where the snow runs",
+      caption: "The extension host never animates: it only sends a message when a setting changes.",
+      steps: [
+        { label: "Settings", detail: "15 settings validated and clamped; commands, status bar and live-preview pickers write them." },
+        { label: "Extension host", detail: "One hub pushes the config to every snow surface and routes their messages." },
+        { label: "Webviews", detail: "Snow Globe view and Snow Window tab, under a nonce-locked CSP; hidden views run no page at all." },
+        { label: "Snow engine", detail: "DOM-free TypeScript with a seeded PRNG: depth layers, gusting wind, storms, settling snow." },
+        { label: "Canvas", detail: "Pre-rendered flake sprites, capped pixel density, FPS tiers and a low-power fallback." },
+      ],
+    },
+    name: "WinterCode",
+    tagline: "Ambient snowfall and three winter color themes for VS Code, built only on supported APIs.",
+    problem:
+      "Extensions that put snow over the editor patch VS Code's own installation files, which makes VS Code report a corrupted install and breaks on every update. I wanted the same atmosphere using only the supported extension API, at no cost to typing.",
+    built: [
+      "A Snow Globe view and a full-size Snow Window with depth-layered flakes, gusting wind, four intensities, Snowstorm Mode and snow that settles in a thin, self-melting layer.",
+      "Three color themes generated from one palette file; the test suite checks every syntax color for WCAG AA contrast against the editor background.",
+      "Nine commands, live preview in the theme and intensity pickers, a status-bar toggle and a getting-started walkthrough.",
+    ],
+    decisions: [
+      "Snow lives in webviews beside the code, never over it: VS Code has no supported overlay API, so the extension can't interfere with typing, scrolling or selection.",
+      "Animation runs in the webview's renderer process and stops completely while snow is off, motion is reduced or the view is hidden; Auto quality drops to a low-power tier if frames get expensive.",
+      "A manifest test cross-checks every contributed command, setting, default and range in package.json against the code.",
+    ],
+    stack: ["TypeScript", "VS Code Extension API", "Webviews", "Canvas 2D", "esbuild", "node:test", "@vscode/test-electron"],
+    quality: "65 unit tests · 10 integration tests in VS Code · MIT",
+    status: "Live on the VS Code Marketplace · v1.0",
+    links: [
+      { label: "VS Code Marketplace", href: "https://marketplace.visualstudio.com/items?itemName=sourav2024.wintercode" },
+      { label: "GitHub", href: "https://github.com/sourav2024/wintercode" },
+    ],
+    preview: {
+      kind: "image",
+      caption: "The Snow Window, rendered by the extension's webview",
+      src: "/projects/wintercode-snow-window.png",
+      width: 1200,
+      height: 560,
+      alt: "WinterCode Snow Window: snow falling over an aurora, a moon and snow-capped mountains",
+    },
+  },
+  {
     slug: "ai-vault",
     kind: "app",
     architecture: {
