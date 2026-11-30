@@ -38,6 +38,19 @@ export const about = [
   "Outside work I build developer tools: static analysers and MCP servers that help engineers and AI coding agents find real problems in real code. Three are published on npm, each with a test suite, CI and versioned releases. Right now I am going deeper on PostgreSQL internals, distributed systems and AI engineering.",
 ];
 
+/** A real screenshot. Sizes are the file's own pixels, so layout never shifts. */
+export type Shot = { src: string; alt: string; width: number; height: number };
+
+/** Numbered WebP files in /public/projects/<slug>/, one alt text per file, starting at `from`. */
+function shots(slug: string, width: number, height: number, alts: string[], from = 1): Shot[] {
+  return alts.map((alt, i) => ({
+    src: `/projects/${slug}/${String(i + from).padStart(2, "0")}.webp`,
+    alt,
+    width,
+    height,
+  }));
+}
+
 export type ExperienceGroup = { title: string; points: string[] };
 export type Experience = {
   company: string;
@@ -46,7 +59,7 @@ export type Experience = {
   context: string;
   groups: ExperienceGroup[];
   stack: string[];
-  apps?: { name: string; note: string; href: string }[];
+  apps?: { name: string; note: string; href: string; shots: Shot[] }[];
 };
 
 export const experience: Experience[] = [
@@ -106,10 +119,49 @@ export const experience: Experience[] = [
     ],
     stack: ["React", "React Native", "Node.js", "Express", "GraphQL", "Apollo Federation", "Docker", "AWS Lambda", "GitHub Actions"],
     apps: [
-      { name: "Fayda Hub", note: "B2B stationery ordering · Android & iOS", href: "https://apps.apple.com/in/app/fayda-hub/id6482287987" },
-      { name: "Prima Childcare", note: "Paediatric care · Android & iOS", href: "https://play.google.com/store/apps/details?id=com.zversal.primachildcare" },
-      { name: "ZBot Conversations", note: "WhatsApp business chatbot · Android & iOS", href: "https://play.google.com/store/apps/details?id=com.zversal.zbotconversation" },
-      { name: "Hissaria Steel", note: "Dealer ordering for a steel distributor · Android", href: "https://play.google.com/store/apps/details?id=com.zversal.b2bmanagement" },
+      {
+        name: "Fayda Hub",
+        note: "B2B stationery ordering · Android & iOS",
+        href: "https://apps.apple.com/in/app/fayda-hub/id6482287987",
+        shots: shots("fayda-hub", 900, 1950, [
+          "Fayda Hub home screen with offers and featured stationery products",
+          "Fayda Hub product grid with prices and minimum order quantities",
+          "Fayda Hub product categories",
+          "Fayda Hub cart with quantity steppers for each item",
+        ]),
+      },
+      {
+        name: "Prima Childcare",
+        note: "Paediatric care · Android & iOS",
+        href: "https://play.google.com/store/apps/details?id=com.zversal.primachildcare",
+        shots: shots("prima-childcare", 900, 1600, [
+          "Prima Childcare home screen with doctors and specialisations",
+          "Prima Childcare paediatrics page with a list of services",
+          "Prima Childcare Health Bytes articles",
+          "Prima Childcare specialisations list",
+        ]),
+      },
+      {
+        name: "ZBot Conversations",
+        note: "WhatsApp business chatbot · Android & iOS",
+        href: "https://play.google.com/store/apps/details?id=com.zversal.zbotconversation",
+        shots: shots("zbot-conversations", 900, 1600, [
+          "ZBot Conversations contact list",
+          "ZBot Conversations contact search by number",
+          "A chatbot conversation in ZBot Conversations",
+        ]),
+      },
+      {
+        name: "Hissaria Steel",
+        note: "Dealer ordering for a steel distributor · Android",
+        href: "https://play.google.com/store/apps/details?id=com.zversal.b2bmanagement",
+        shots: shots("hissaria-steel", 900, 1600, [
+          "Hissaria Steel stock list of steel products",
+          "Hissaria Steel estimate form with customer, items and quantities",
+          "Hissaria Steel estimate filter by date range",
+          "Hissaria Steel estimates list with view, edit and PDF actions",
+        ]),
+      },
     ],
   },
 ];
@@ -122,29 +174,229 @@ export type Architecture = {
 
 export type Project = {
   slug: string;
-  /** Groups the showcase: published developer tools vs. shipped mobile apps. */
-  kind: "tool" | "app";
+  /** Groups the showcase: team products at work, published developer tools, own mobile apps. */
+  kind: "work" | "tool" | "app";
   name: string;
   tagline: string;
+  /** One line on my part in it. On team products this is the claim a reader should check. */
+  owned: string;
+  /** Employer and period, for team products. */
+  context?: string;
+  /** Short, checkable facts shown as a mono line: counts, limits, guarantees. */
+  facts?: string[];
   problem: string;
   built: string[];
   decisions: string[];
   stack: string[];
-  quality: string;
+  quality?: string;
   status: string;
   npm?: string;
   links: { label: string; href: string }[];
   /** Optional pipeline diagram. Every step must exist in the real implementation. */
   architecture?: Architecture;
-  preview:
-    | { kind: "output"; caption: string; command: string; text: string }
-    | { kind: "image"; caption: string; src: string; width: number; height: number; alt: string }
-    | { kind: "phones"; caption: string; images: { src: string; alt: string; width?: number; height?: number }[] };
+  /** Real screenshots. "phone" shots sit three across; "wide" shots show the first, with the rest in the viewer. */
+  gallery?: { kind: "phone" | "wide"; caption: string; shots: Shot[] };
+  /** Real terminal output, for tools whose product is text. */
+  output?: { caption: string; command: string; text: string };
 };
+
+/** The showcase's groups, in page order. */
+export const projectGroups = [
+  {
+    kind: "work",
+    title: "At Truxo",
+    note: "Team products on the app stores. Each one says which part is mine.",
+  },
+  {
+    kind: "app",
+    title: "My own apps",
+    note: "Designed, built and released solo. Live on Google Play.",
+  },
+  {
+    kind: "tool",
+    title: "Developer tools",
+    note: "Open source, published with tests, CI and versioned releases.",
+  },
+] as const satisfies readonly { kind: Project["kind"]; title: string; note: string }[];
 
 export const projects: Project[] = [
   {
+    slug: "truxo-tracker",
+    kind: "work",
+    name: "Truxo Tracker",
+    tagline: "The driver app of the Truxo transportation management platform, on Android and iOS.",
+    context: "Truxo · Dec 2025 — Present",
+    owned: "My part: the Android background-location layer in Kotlin, driver chat, crash and ANR fixes, and the release builds.",
+    facts: ["Kotlin foreground service", "On-device stop zones", "Offline location queue"],
+    problem:
+      "Dispatch needs to know where a truck is when the driver's phone is locked, in a pocket or freshly rebooted, which is exactly when Android is most eager to stop a background app. A gap in tracking tends to turn into a phone call to the driver.",
+    built: [
+      "The Android background-location layer of the React Native app, in Kotlin: a foreground service, a boot receiver and a native bridge module.",
+      "Arrive and depart stop zones evaluated on the device, with an offline queue that flushes when the app reopens.",
+      "Driver chat with attachments, live read receipts and message translation, and the driver-facing screens for Relay fuel and lumper codes.",
+      "Versioning and EAS release builds, R8 minification, and the app's unit-test suite behind a pre-push gate.",
+    ],
+    decisions: [
+      "Stop zones are evaluated on the phone, so an arrival is recorded even where there is no signal and uploaded later from the queue.",
+      "A native exit-reasons module records why the OS stopped tracking, so a gap is diagnosed from data instead of guessed at.",
+      "A pre-push gate runs the unit tests, so a failing change is caught before it reaches a release build.",
+    ],
+    stack: ["React Native", "Expo", "Kotlin", "TypeScript", "Socket.io", "Firebase Crashlytics", "EAS Build"],
+    status: "Live on Google Play and the App Store",
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=ai.truxo.truxotracker" },
+      { label: "App Store", href: "https://apps.apple.com/us/app/truxo-tracker/id6748335865" },
+    ],
+    gallery: {
+      kind: "phone",
+      caption: "A Truxo team product. Screenshots from the public Google Play listing.",
+      shots: shots("truxo-tracker", 900, 1600, [
+        "Truxo Tracker store graphic: the driver home screen over the web dispatch board",
+        "Truxo Tracker home screen with the accepted load and its stops",
+        "Truxo Tracker chat: load group chats and broadcast options",
+        "Truxo Tracker past loads, grouped by month with miles and delivery status",
+        "Truxo Tracker load details: weight, miles, stops and pickup and delivery times",
+        "Truxo Tracker loads list with completed and draft loads",
+      ]),
+    },
+  },
+  {
+    slug: "book-crm",
+    kind: "work",
+    name: "Book CRM",
+    tagline: "Truxo's sales CRM for reps on the road, on Android and iOS.",
+    context: "Truxo · Aug 2026 — Present",
+    owned: "My part: the voice assistant, from speech and turn detection to the confirmation step before it changes anything.",
+    facts: ["Custom turn detection", "Signed, expiring confirmations", "No model keys in the app"],
+    architecture: {
+      title: "One spoken request, end to end",
+      caption: "The model can only call tools. Anything that changes a record waits for the rep to confirm.",
+      steps: [
+        { label: "Listen", detail: "The platform's speech recogniser turns speech into text. Only the transcript goes to Truxo's backend." },
+        { label: "Decide the turn", detail: "The app reads the words as well as the pause before it treats a sentence as finished." },
+        { label: "Call tools", detail: "The backend lets the model call the same CRM services the screens use, with the rep's permissions." },
+        { label: "Confirm", detail: "A change comes back as a card. Confirming sends a signed token bound to that rep and that exact change." },
+        { label: "Act and record", detail: "The change runs once, lands in the audit trail, and the screens behind the assistant refresh." },
+      ],
+    },
+    problem:
+      "A sales rep between two visits has one free hand and a few seconds. Logging a call or moving a lead through forms does not happen, and the CRM goes stale. Speaking is faster, but an assistant that can write to a CRM must never act on half a sentence.",
+    built: [
+      "The voice assistant inside the app: sessions, streamed replies, chat state and the overlay. Typed input works the same way.",
+      "Day planning and call prep: a ranked brief of the day, summary cards for a lead, and a button on the brief that starts a follow-up.",
+      "Outside the assistant: the Gmail and Google Calendar screens, email drafts with scheduled sends and an outbox, and the redesigned pipeline stages.",
+    ],
+    decisions: [
+      "Changes are proposed, never just done: the rep confirms a card, and the server acts only on a signed, short-lived token tied to that rep and those exact values. Silence is never consent.",
+      "Turn detection is the app's own. The OS recogniser ends a turn on silence alone, so a pause mid-sentence used to run half a request. A pure function now weighs the words too, and is tested without a microphone.",
+      "No model-provider key ships in the app and no audio is sent to Truxo. The platform recogniser produces the text, and the app talks only to Truxo's backend.",
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "RTK Query", "Node.js", "OpenRouter", "Vitest"],
+    status: "Live on Google Play and the App Store",
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=ai.truxo.crm" },
+      { label: "App Store", href: "https://apps.apple.com/us/app/book-crm/id6803867238" },
+    ],
+    gallery: {
+      kind: "phone",
+      caption: "A Truxo team product. Screenshots from the public Google Play listing, which shows the rest of the app, not the assistant.",
+      shots: shots("book-crm", 900, 1950, [
+        "Book CRM pipeline, grouped by stage with deal values",
+        "Book CRM drafting a WhatsApp follow-up with purpose, tone and length options",
+        "Book CRM closed deals, won and lost, by month",
+        "A lead in Book CRM with calls, emails and WhatsApp messages on one timeline",
+        "Book CRM Today screen: overdue follow-ups, leads needing a first touch and newly assigned leads",
+      ]),
+    },
+  },
+  {
+    slug: "ai-vault",
+    owned: "Designed, built and released solo, from the native modules to the Play Store listing.",
+    facts: ["No INTERNET permission", "OCR on the phone", "2 native modules, Swift and Kotlin"],
+    kind: "app",
+    architecture: {
+      title: "Offline document-processing pipeline",
+      caption: "Every step runs on the phone. The release build has no INTERNET permission.",
+      steps: [
+        { label: "Capture", detail: "Camera scan, PDF import or photos from the library." },
+        { label: "Extract text", detail: "Embedded PDF text via PDFKit or pdfbox; scanned pages via Vision or ML Kit OCR." },
+        { label: "Classify", detail: "Keyword classifier picks the document type; heuristics pull dates, amounts and reference numbers." },
+        { label: "Store", detail: "Files on the filesystem, out of cloud backups; metadata and an FTS5 index in SQLite." },
+        { label: "Use", detail: "Full-text search, expiry reminders as local notifications, behind a biometric lock." },
+      ],
+    },
+    name: "AI Vault",
+    tagline: "A private document vault for Android that never touches the network.",
+    problem:
+      "Insurance policies, warranties and vehicle papers carry expiry dates that are easy to miss, and most scanner apps upload your documents to someone's cloud to read them.",
+    built: [
+      "Scan with the camera or import PDFs and photos; text is recognised on the phone, documents are categorised, and expiry dates and amounts are extracted.",
+      "Reminders before a date arrives, full-text search across every page, a biometric lock, and multi-page documents with a page editor.",
+    ],
+    decisions: [
+      "The release build has no INTERNET permission, so the app cannot upload anything — privacy enforced by the OS, not by a promise.",
+      "Custom Expo native modules in Swift (PDFKit, Vision) and Kotlin (PdfRenderer, pdfbox, ML Kit) behind one interface, validated on both platforms in a spike before any feature depended on them.",
+      "Documents live on the filesystem and out of cloud backups; SQLite holds only metadata and an FTS5 index.",
+    ],
+    stack: ["React Native", "Expo SDK 57", "TypeScript", "Kotlin", "Swift", "SQLite / Drizzle", "Zustand", "Jest"],
+    quality: "Unit tests and CI (typecheck, lint, test) · source private",
+    status: "Live on Google Play",
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.souravkashyap.aivault" },
+    ],
+    gallery: {
+      kind: "phone",
+      caption: "Screenshots from the Google Play listing",
+      shots: shots("ai-vault", 900, 2000, [
+        "AI Vault home screen: an expired certificate under Needs attention, then categories and recent documents",
+        "AI Vault document list with category tabs and each document's expiry date",
+        "A car insurance policy in AI Vault with its expiry date, reminder and extracted policy details",
+        "AI Vault search, with upcoming dates grouped by how soon they arrive",
+        "AI Vault settings: app lock, reminders and storage used on the phone",
+      ]),
+    },
+  },
+  {
+    slug: "dabba-dash",
+    owned: "Designed, built and released solo, from the engine to the Play Store listing.",
+    facts: ["Fixed 1/120 s step", "6 scooters", "13 achievements", "60 tests"],
+    kind: "app",
+    name: "Dabba Dash",
+    tagline: "A three-lane delivery-runner game for Android, rendered entirely in code.",
+    problem:
+      "Endless runners feel unfair when the spawner can box you in, and they stutter on mid-range phones when every frame re-draws complex sprites. I wanted to build one that is fair by construction and smooth on ordinary Android hardware.",
+    built: [
+      "A complete game: lane-switching on swipe or tap, traffic and obstacles, deliveries with drop zones, power-ups, six scooters, four upgrades, daily missions and 13 achievements.",
+      "Every sprite is drawn in code with React Native Skia and every sound effect and music loop is synthesised by a script — no third-party art or audio.",
+    ],
+    decisions: [
+      "The simulation is a pure, deterministic engine — one fixed 1/120 s step and a seedable PRNG, with no React, Skia or Math.random inside — so runs are reproducible and testable.",
+      "A lane planner enforces a fairness rule: whatever spawns, a survivable route always exists.",
+      "Sprites are recorded once as Skia pictures and replayed each frame; a benchmark build logs FPS to logcat and an invincible mode lets a run soak unattended.",
+    ],
+    stack: ["React Native", "Expo SDK 58", "TypeScript", "React Native Skia", "Reanimated", "Zustand", "Jest"],
+    quality: "60 tests (engine, collision, spawner fairness, progression) · strict TypeScript · source private",
+    status: "Live on Google Play",
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.souravkashyap.dabbadash" },
+    ],
+    gallery: {
+      kind: "phone",
+      caption: "Screenshots from the Google Play listing",
+      shots: shots("dabba-dash", 900, 1600, [
+        "Dabba Dash gameplay: a scooter weaving between a truck and an auto-rickshaw",
+        "Dabba Dash menu with the Play, Garage and Missions buttons",
+        "Dabba Dash gameplay at a zebra crossing with a bus, a car and an auto-rickshaw ahead",
+        "Dabba Dash garage: six scooters, one in use and the rest priced in coins",
+        "Dabba Dash daily missions with progress bars and coin rewards",
+        "Dabba Dash game-over card with distance, dabbas delivered and a Ride Again button",
+      ]),
+    },
+  },
+  {
     slug: "expopulse",
+    owned: "Designed, built and published solo: 59 rules across six layers of an Expo app.",
+    facts: ["59 rules", "6 layers checked", "5 report formats", "80 tests"],
     kind: "tool",
     architecture: {
       title: "Static-analysis pipeline",
@@ -179,8 +431,7 @@ export const projects: Project[] = [
       { label: "GitHub", href: "https://github.com/sourav2024/expopulse" },
       { label: "npm", href: "https://www.npmjs.com/package/expopulse" },
     ],
-    preview: {
-      kind: "output",
+    output: {
       caption: "Real output from the repo's demo app (excerpt)",
       command: "npx expopulse analyze",
       text: `Health Score    73/100
@@ -206,7 +457,44 @@ ANDROID (10)
     },
   },
   {
+    slug: "technical-seo-mcp",
+    owned: "Designed, built and published solo: 14 tools an AI assistant can run against a live site, with no API keys.",
+    facts: ["14 MCP tools", "2 runtime dependencies", "150 tests"],
+    kind: "tool",
+    name: "Technical SEO MCP",
+    tagline: "An MCP server that gives AI assistants a working technical-SEO toolkit.",
+    problem:
+      "AI assistants can talk about SEO but cannot check a live site. This server gives them tools that actually fetch, crawl and measure — without API keys.",
+    built: [
+      "14 MCP tools: full audit, site crawl, Lighthouse, rendering, HTTPS, page essentials, caching, sitemap, robots.txt, structured data, hreflang, URL structure, keyword placement and AI-crawler access.",
+      "Reports as Markdown, JSON or a standalone HTML file.",
+      "A bundled agent skill with config templates for Claude, Codex and VS Code.",
+    ],
+    decisions: [
+      "An optional SSRF guard blocks private, loopback and link-local hosts and re-checks after every redirect hop.",
+      "The crawler runs concurrent workers on one shared queue, seeds from sitemaps (index-aware, discovered through robots.txt) and falls back to breadth-first links, with a politeness delay and cancellation.",
+      "Only two runtime dependencies: the MCP SDK and zod.",
+    ],
+    stack: ["Node.js", "MCP SDK", "zod", "Lighthouse"],
+    quality: "150 tests · CI on Node 20, 22, 24 and macOS · MIT",
+    status: "Published · v1.2",
+    npm: "technical-seo-mcp",
+    links: [
+      { label: "GitHub", href: "https://github.com/sourav2024/seo-mcp" },
+      { label: "npm", href: "https://www.npmjs.com/package/technical-seo-mcp" },
+    ],
+    gallery: {
+      kind: "wide",
+      caption: "The generated HTML audit report",
+      shots: shots("technical-seo-mcp", 676, 1400, [
+        "HTML SEO audit report generated by technical-seo-mcp, showing scored sections for a site",
+      ]),
+    },
+  },
+  {
     slug: "scale-guard",
+    owned: "Designed, built and published solo: a read-only scanner where every finding carries file:line evidence.",
+    facts: ["0 runtime dependencies", "50 tests", "CI on Node 18, 20, 22"],
     kind: "tool",
     architecture: {
       title: "Scan and reporting workflow",
@@ -242,8 +530,7 @@ ANDROID (10)
       { label: "npm", href: "https://www.npmjs.com/package/scale-guard" },
       { label: "skills.sh", href: "https://www.skills.sh/sourav2024/scale-guard" },
     ],
-    preview: {
-      kind: "output",
+    output: {
       caption: "Real output from the repo's evaluation fixture (excerpt)",
       command: "npx scale-guard scan ./app",
       text: `Leads: 2 high, 4 medium, 0 low,
@@ -268,41 +555,9 @@ calls._
     },
   },
   {
-    slug: "technical-seo-mcp",
-    kind: "tool",
-    name: "Technical SEO MCP",
-    tagline: "An MCP server that gives AI assistants a working technical-SEO toolkit.",
-    problem:
-      "AI assistants can talk about SEO but cannot check a live site. This server gives them tools that actually fetch, crawl and measure — without API keys.",
-    built: [
-      "14 MCP tools: full audit, site crawl, Lighthouse, rendering, HTTPS, page essentials, caching, sitemap, robots.txt, structured data, hreflang, URL structure, keyword placement and AI-crawler access.",
-      "Reports as Markdown, JSON or a standalone HTML file.",
-      "A bundled agent skill with config templates for Claude, Codex and VS Code.",
-    ],
-    decisions: [
-      "An optional SSRF guard blocks private, loopback and link-local hosts and re-checks after every redirect hop.",
-      "The crawler runs concurrent workers on one shared queue, seeds from sitemaps (index-aware, discovered through robots.txt) and falls back to breadth-first links, with a politeness delay and cancellation.",
-      "Only two runtime dependencies: the MCP SDK and zod.",
-    ],
-    stack: ["Node.js", "MCP SDK", "zod", "Lighthouse"],
-    quality: "150 tests · CI on Node 20, 22, 24 and macOS · MIT",
-    status: "Published · v1.2",
-    npm: "technical-seo-mcp",
-    links: [
-      { label: "GitHub", href: "https://github.com/sourav2024/seo-mcp" },
-      { label: "npm", href: "https://www.npmjs.com/package/technical-seo-mcp" },
-    ],
-    preview: {
-      kind: "image",
-      caption: "The generated HTML audit report",
-      src: "/projects/seo-html-report.png",
-      width: 676,
-      height: 1400,
-      alt: "HTML SEO audit report generated by technical-seo-mcp, showing scored sections for a site",
-    },
-  },
-  {
     slug: "wintercode",
+    owned: "Designed, built and published solo: snow in VS Code without patching VS Code.",
+    facts: ["3 themes", "9 commands", "15 settings", "75 tests"],
     kind: "tool",
     architecture: {
       title: "Where the snow runs",
@@ -336,89 +591,24 @@ calls._
       { label: "VS Code Marketplace", href: "https://marketplace.visualstudio.com/items?itemName=sourav2024.wintercode" },
       { label: "GitHub", href: "https://github.com/sourav2024/wintercode" },
     ],
-    preview: {
-      kind: "image",
-      caption: "The Snow Window, rendered by the extension's webview",
-      src: "/projects/wintercode-snow-window.png",
-      width: 1200,
-      height: 560,
-      alt: "WinterCode Snow Window: snow falling over an aurora, a moon and snow-capped mountains",
-    },
-  },
-  {
-    slug: "ai-vault",
-    kind: "app",
-    architecture: {
-      title: "Offline document-processing pipeline",
-      caption: "Every step runs on the phone. The release build has no INTERNET permission.",
-      steps: [
-        { label: "Capture", detail: "Camera scan, PDF import or photos from the library." },
-        { label: "Extract text", detail: "Embedded PDF text via PDFKit or pdfbox; scanned pages via Vision or ML Kit OCR." },
-        { label: "Classify", detail: "Keyword classifier picks the document type; heuristics pull dates, amounts and reference numbers." },
-        { label: "Store", detail: "Files on the filesystem, out of cloud backups; metadata and an FTS5 index in SQLite." },
-        { label: "Use", detail: "Full-text search, expiry reminders as local notifications, behind a biometric lock." },
-      ],
-    },
-    name: "AI Vault",
-    tagline: "A private document vault for Android that never touches the network.",
-    problem:
-      "Insurance policies, warranties and vehicle papers carry expiry dates that are easy to miss, and most scanner apps upload your documents to someone's cloud to read them.",
-    built: [
-      "Scan with the camera or import PDFs and photos; text is recognised on the phone, documents are categorised, and expiry dates and amounts are extracted.",
-      "Reminders before a date arrives, full-text search across every page, a biometric lock, and multi-page documents with a page editor.",
-      "Designed, built and released solo — from native spikes to the Play Store listing.",
-    ],
-    decisions: [
-      "The release build has no INTERNET permission, so the app cannot upload anything — privacy enforced by the OS, not by a promise.",
-      "Custom Expo native modules in Swift (PDFKit, Vision) and Kotlin (PdfRenderer, pdfbox, ML Kit) behind one interface, validated on both platforms in a spike before any feature depended on them.",
-      "Documents live on the filesystem and out of cloud backups; SQLite holds only metadata and an FTS5 index.",
-    ],
-    stack: ["React Native", "Expo SDK 57", "TypeScript", "Kotlin", "Swift", "SQLite / Drizzle", "Zustand", "Jest"],
-    quality: "Unit tests and CI (typecheck, lint, test) · source private",
-    status: "Live on Google Play",
-    links: [
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.souravkashyap.aivault" },
-    ],
-    preview: {
-      kind: "phones",
-      caption: "Store screenshots",
-      images: [
-        { src: "/projects/aivault-01-home.png", alt: "AI Vault home screen showing documents that need attention" },
-        { src: "/projects/aivault-02-vault.png", alt: "AI Vault document list sorted into categories" },
-        { src: "/projects/aivault-04-search.png", alt: "AI Vault full-text search results" },
-      ],
-    },
-  },
-  {
-    slug: "dabba-dash",
-    kind: "app",
-    name: "Dabba Dash",
-    tagline: "A three-lane delivery-runner game for Android, rendered entirely in code.",
-    problem:
-      "Endless runners feel unfair when the spawner can box you in, and they stutter on mid-range phones when every frame re-draws complex sprites. I wanted to build one that is fair by construction and smooth on ordinary Android hardware.",
-    built: [
-      "A complete game: lane-switching on swipe or tap, traffic and obstacles, deliveries with drop zones, power-ups, six scooters, four upgrades, daily missions and 13 achievements.",
-      "Every sprite is drawn in code with React Native Skia and every sound effect and music loop is synthesised by a script — no third-party art or audio.",
-      "Designed, built and released solo, from engine to Play Store listing.",
-    ],
-    decisions: [
-      "The simulation is a pure, deterministic engine — one fixed 1/120 s step and a seedable PRNG, with no React, Skia or Math.random inside — so runs are reproducible and testable.",
-      "A lane planner enforces a fairness rule: whatever spawns, a survivable route always exists.",
-      "Sprites are recorded once as Skia pictures and replayed each frame; a benchmark build logs FPS to logcat and an invincible mode lets a run soak unattended.",
-    ],
-    stack: ["React Native", "Expo SDK 58", "TypeScript", "React Native Skia", "Reanimated", "Zustand", "Jest"],
-    quality: "60 tests (engine, collision, spawner fairness, progression) · strict TypeScript · source private",
-    status: "Live on Google Play",
-    links: [
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.souravkashyap.dabbadash" },
-    ],
-    preview: {
-      kind: "phones",
-      caption: "Store screenshots",
-      images: [
-        { src: "/projects/dabbadash-gameplay.png", alt: "Dabba Dash gameplay: a scooter weaving between a truck and an auto-rickshaw", width: 1080, height: 1920 },
-        { src: "/projects/dabbadash-garage.png", alt: "Dabba Dash garage screen with scooters and upgrades", width: 1080, height: 1920 },
-        { src: "/projects/dabbadash-missions.png", alt: "Dabba Dash daily missions and achievements", width: 1080, height: 1920 },
+    gallery: {
+      kind: "wide",
+      caption: "Rendered by the extension itself: the Snow Window and the three themes",
+      shots: [
+        ...shots("wintercode", 1200, 560, [
+          "WinterCode Snow Window: snow falling over an aurora, a moon and snow-capped mountains",
+        ]),
+        ...shots(
+          "wintercode",
+          1280,
+          760,
+          [
+            "Midnight Snow theme in VS Code with the Snow Globe view in the sidebar",
+            "Arctic Aurora theme in VS Code with the Snow Globe view in the sidebar",
+            "Cozy Winter theme in VS Code with the Snow Globe view in the sidebar",
+          ],
+          2,
+        ),
       ],
     },
   },

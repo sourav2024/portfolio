@@ -4,7 +4,8 @@ import { ArrowDown, ArrowUpRight, Download, FileText, Mail } from "lucide-react"
 import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { NpmLive, ProjectArticle } from "@/components/project";
+import { Gallery } from "@/components/gallery";
+import { NpmLive, ProjectCard } from "@/components/project";
 import { Section } from "@/components/section";
 import { ButtonLink, external, ExternalLink } from "@/components/ui";
 import {
@@ -17,23 +18,23 @@ import {
   hero,
   interests,
   profile,
+  projectGroups,
   projects,
   type Experience,
 } from "@/content/site";
 import { photoSrc, resumeHref } from "@/lib/site";
 
-const projectGroups = [
+const teamApps = experience.flatMap((job) => job.apps ?? []).length;
+
+/** Counted from the content file, so the numbers cannot drift from the page. */
+const projectStats = [
+  { value: projects.length, label: "projects, each with a case study" },
+  { value: projects.filter((p) => p.kind === "tool").length, label: "open-source tools, published and versioned" },
   {
-    kind: "tool",
-    title: "Developer tools",
-    note: "Open source, published on npm with tests, CI and versioned releases.",
+    value: projects.filter((p) => p.kind !== "tool").length + teamApps,
+    label: "apps on Google Play or the App Store, my own and with teams",
   },
-  {
-    kind: "app",
-    title: "Mobile apps",
-    note: "Designed, built and released solo. Live on Google Play.",
-  },
-] as const;
+];
 
 export default function Home() {
   return (
@@ -52,14 +53,16 @@ export default function Home() {
           </ol>
         </Section>
 
-        <Section
-          id="projects"
-          index="02"
-          label="Independent projects"
-          title="Things I designed, built and shipped on my own"
-          wide
-        >
-          <nav aria-label="Projects in this section" className="-mt-4 mb-12 sm:-mt-6 sm:mb-16">
+        <Section id="projects" index="02" label="Projects" title="Selected work, with my part in each" wide>
+          <dl className="-mt-2 mb-10 grid max-w-3xl grid-cols-3 border-y border-line sm:-mt-4 sm:mb-12">
+            {projectStats.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse justify-end gap-2 py-5 pr-4 sm:py-6">
+                <dt className="t-small text-fg2">{s.label}</dt>
+                <dd className="font-serif text-[2.25rem] leading-none tracking-tight text-fg sm:text-[3rem]">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <nav aria-label="Projects in this section" className="mb-12 sm:mb-16">
             <ul className="flex flex-wrap gap-2">
               {projects.map((p) => (
                 <li key={p.slug}>
@@ -83,8 +86,8 @@ export default function Home() {
                 <div className="space-y-14 sm:space-y-16">
                   {projects
                     .filter((p) => p.kind === group.kind)
-                    .map((p) => (
-                      <ProjectArticle key={p.slug} project={p} />
+                    .map((p, i) => (
+                      <ProjectCard key={p.slug} project={p} flip={i % 2 === 1} />
                     ))}
                 </div>
               </div>
@@ -346,12 +349,13 @@ function Job({ job }: { job: Experience }) {
       </div>
 
       {job.apps ? (
-        <div className="mt-6">
+        <div className="mt-8">
           <h4 className="t-label text-muted">Apps shipped with the team</h4>
-          <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
+          <ul className="mt-5 grid gap-x-8 gap-y-10 sm:grid-cols-2">
             {job.apps.map((app) => (
-              <li key={app.name} className="border-b border-line">
-                <a href={app.href} {...external} className="group flex items-center justify-between gap-3 py-3">
+              <li key={app.name}>
+                <Gallery shots={app.shots} layout="phones" label={`${app.name} screenshots`} />
+                <a href={app.href} {...external} className="group mt-4 flex items-center justify-between gap-3">
                   <span>
                     <span className="block font-medium text-fg transition-colors group-hover:text-accent">{app.name}</span>
                     <span className="t-small block text-muted">{app.note}</span>
@@ -362,6 +366,7 @@ function Job({ job }: { job: Experience }) {
               </li>
             ))}
           </ul>
+          <p className="t-small mt-5 text-muted">Screenshots from each app&apos;s public store listing.</p>
         </div>
       ) : null}
 
@@ -401,7 +406,7 @@ function Contact() {
       ? [
           {
             label: "Résumé",
-            value: "PDF, two pages",
+            value: "PDF, one page",
             href: resumeHref,
             icon: <FileText className="size-[1.125rem]" aria-hidden />,
             download: true,

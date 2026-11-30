@@ -20,11 +20,12 @@ npm run build && npm start
 
 | Path | What |
 |---|---|
-| `src/content/site.ts` | **All copy**: profile, experience, projects, skills. Every claim must be verifiable (commit, public repo, npm release or store listing). |
+| `src/content/site.ts` | **All copy**: profile, experience, projects, skills. Every claim must be verifiable (commit, public repo, npm release or store listing). Each project carries an `owned` line (my part in it), short `facts`, and a `gallery` of real screenshots or real terminal `output`. |
 | `src/lib/npm.ts` | Live npm version and publish date per package (`'use cache'` with `cacheLife('days')`). Returns `null` on failure, so the badge simply disappears. |
 | `src/lib/site.ts` | Canonical URL resolution; the portrait and résumé links render only when their files exist in `public/`. |
-| `src/app/` | Page, 404, `sitemap.xml`, `robots.txt`, generated Open Graph image, SVG favicon, JSON-LD `Person` in the layout. |
-| `public/projects/` | Genuine project images (store screenshots, a generated report). |
+| `src/app/` | Home page, 404, `sitemap.xml`, `robots.txt`, generated Open Graph image, portrait favicon (`icon.png`, `apple-icon.png`, `favicon.ico`), JSON-LD `Person` in the layout. |
+| `src/app/projects/[slug]/` | One case-study page per project, prerendered from `projects` in the content file, each with its own Open Graph image. |
+| `public/projects/<slug>/` | Genuine project images as numbered WebP files: public store screenshots, a generated report, extension captures. Team apps use only what is on their public store listings. |
 
 ### Résumé
 
@@ -46,7 +47,7 @@ Tokens and the type scale live in `src/app/globals.css`; components only use tho
 - **Colour:** dark by default (`--bg #0c0d0f`, warm off-white text, one mint accent), with a light theme behind the toggle. Every text colour meets WCAG AA (≥ 5.4:1) in both themes.
 - **Type:** Newsreader (display), Geist (text), Geist Mono (metadata). Utilities: `t-display`, `t-h2`, `t-h3`, `t-lede`, `t-body`, `t-small`, `t-meta`, `t-label`. Nothing renders below 13px; `t-label` is the only uppercase style.
 - **Layout:** `container-page` (72rem) and `section-y` for rhythm; `Section` gives the rail + content grid.
-- **Components:** `ui.tsx` (ButtonLink, ExternalLink, Tag, StatusPill), `nav.tsx` (scroll-spy nav and mobile menu), `project.tsx`.
+- **Components:** `ui.tsx` (ButtonLink, ExternalLink, Tag, StatusPill), `nav.tsx` (scroll-spy nav and mobile menu), `project.tsx` (home card, terminal block, facts line), `gallery.tsx` (screenshots that open in a full-screen `<dialog>` viewer).
 
 ## Deploy
 
