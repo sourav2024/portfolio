@@ -8,160 +8,95 @@ const bare = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 export const resume = {
   name: "Sourav Kashyap",
   title: "Full-Stack Software Engineer",
-  focus: "TypeScript · Node.js · React · React Native · AI/LLM Integrations · Developer Tools",
+  focus: "TypeScript, Node.js, React Native, AI/LLM Integrations and Developer Tools",
   location: "Chandigarh, India (UTC+5:30)",
-  availability:
-    "Open to international remote opportunities and relocation with employer-sponsored work authorization.",
-  // Two deliberate lines, so nothing wraps mid-list.
-  contactRows: [
-    [
-      { label: "souravkashyap7869@gmail.com", href: "mailto:souravkashyap7869@gmail.com" },
-      { label: "linkedin.com/in/sourav-kashyap-56b550269", href: "https://www.linkedin.com/in/sourav-kashyap-56b550269/" },
-    ],
-    [
-      { label: "github.com/sourav2024", href: "https://github.com/sourav2024" },
-      { label: bare(portfolioUrl), href: portfolioUrl },
-    ],
+  availability: "Open to remote roles and relocation with employer sponsorship",
+  // One line under the name; keep it short enough not to wrap.
+  contacts: [
+    { label: "souravkashyap7869@gmail.com", href: "mailto:souravkashyap7869@gmail.com" },
+    { label: "linkedin.com/in/sourav-kashyap-56b550269", href: "https://www.linkedin.com/in/sourav-kashyap-56b550269/" },
+    { label: "github.com/sourav2024", href: "https://github.com/sourav2024" },
+    { label: bare(portfolioUrl), href: portfolioUrl },
   ],
 
   summary:
-    "Full-stack software engineer with 2+ years of professional experience shipping production software across Node.js backends, React web apps and React Native mobile apps, down to Kotlin native modules. At Truxo I build real-time tracking, payments, LLM pipelines and voice agents for a transportation management platform. Outside work I publish open-source developer tools on npm, each with a test suite, CI and versioned releases.",
+    "Full-stack software engineer with 2+ years shipping production software across Node.js backends, React web apps and React Native mobile apps, down to Kotlin native modules. At Truxo I build real-time tracking, payments, LLM pipelines and voice agents for a transportation management platform. Outside work I design, build and release my own Android apps, and publish open-source developer tools on npm.",
 
   skills: [
     ["Languages", "TypeScript, JavaScript, SQL, Kotlin, Swift (native modules)"],
-    ["Backend", "Node.js, Express, REST APIs, Socket.io (WebSockets), BullMQ job queues, JWT authentication, GraphQL"],
-    ["Frontend", "React 19, Next.js, Redux Toolkit, TanStack Table, Tailwind CSS"],
-    ["Mobile", "React Native, Expo and EAS, Android native modules, Firebase Crashlytics, React Native Skia"],
-    ["Databases", "PostgreSQL, MySQL, Prisma ORM, Redis, SQLite (FTS5)"],
-    ["AI Engineering", "OpenAI, Gemini, OpenRouter, tool-calling agents, LiveKit voice agents, MCP servers, Agent Skills"],
-    ["DevOps and Testing", "Docker, GitHub Actions CI/CD, AWS (S3, Lambda), npm provenance, Jest, Vitest"],
+    ["Backend", "Node.js, Express, REST APIs, GraphQL, Socket.io, BullMQ, PostgreSQL, MySQL, Prisma, Redis"],
+    ["Web and Mobile", "React 19, Next.js, Redux Toolkit, Tailwind CSS, React Native, Expo and EAS, Android native modules"],
+    ["AI Engineering", "OpenAI, Gemini, OpenRouter, tool-calling agents, LiveKit voice agents, MCP servers"],
+    ["DevOps and Testing", "Docker, GitHub Actions CI/CD, AWS (S3, Lambda), Firebase Crashlytics, Jest, Vitest"],
   ],
 
   experience: [
     {
       role: "Full Stack Developer",
       company: "Truxo",
-      context: "Transportation management platform for trucking carriers and brokers",
+      context: "Transportation management platform for carriers and brokers",
       period: "Dec 2025 – Present",
       bullets: [
-        "Built the Android background-location layer of the React Native driver app in Kotlin (foreground service, boot receiver, native bridge), with on-device arrive/depart stop zones and an offline queue that flushes on reopen.",
-        "Investigated and fixed production crashes and ANRs reported through Firebase Crashlytics; added a native exit-reasons module that records why the OS stopped tracking.",
+        "Built the Android background-location layer of the React Native driver app in Kotlin (foreground service, boot receiver, native bridge), with on-device arrive/depart stop zones and an offline queue; fixed production crashes and ANRs from Firebase Crashlytics.",
+        "Built a tool-calling voice assistant for the sales CRM app with its own turn detection, signed confirmations before any change and an audit trail, and a multilingual (English, Punjabi, Spanish) driver voice agent on LiveKit with Twilio SMS fallback.",
         "Built an LLM email-ingestion pipeline that turns broker emails and rate-confirmation PDFs into load records (MIME parsing, SendGrid Inbound Parse, Gemini/OpenAI failover via OpenRouter).",
-        "Built a tool-calling voice assistant for the sales CRM with signed confirmations and an audit trail, and a multilingual (English, Punjabi, Spanish) driver voice agent on LiveKit with Twilio SMS fallback.",
         "Built the load marketplace (bid state machine, carrier load board, email bid-reply sync) and integrated Relay payments end to end with Express services, BullMQ queues and real-time notifications.",
-        "Replaced polling on the Live Loads board with a shared Redis cache and batched Socket.io room joins; built driver chat with attachments, read receipts and translation.",
-        "Managed EAS release builds for the driver and CRM apps, enabled R8 minification, and set up the driver app's unit-test suite behind a pre-push gate.",
-      ],
-      stack: "TypeScript, React 19, React Native, Expo, Kotlin, Node.js, Express, Socket.io, Prisma, MySQL, Redis, BullMQ, OpenAI, Gemini, LiveKit, Docker",
-    },
-    {
-      role: "Full Stack Developer",
-      company: "Zversal Private Limited",
-      context: "Product and client studio, Mohali, India",
-      period: "Jul 2024 – Nov 2025",
-      bullets: [
-        "Built and shipped web and mobile apps for B2B, healthcare and e-commerce clients, published on Google Play and the App Store: Fayda Hub, Prima Childcare, ZBot Conversations and Hissaria Steel.",
-        "Led development of Fayda Hub, a B2B stationery ordering app for wholesalers and retailers (Android and iOS); built GitHub organisation sync on the GitHub REST API and webhooks.",
-        "Worked on Apollo Federation GraphQL services, Docker deployments, AWS Lambda functions and CI/CD pipelines.",
+        "Replaced polling on the Live Loads board with a shared Redis cache and batched Socket.io room joins; built driver chat with attachments, read receipts and translation; ran EAS release builds for both mobile apps.",
       ],
     },
     {
-      role: "Full Stack Developer Intern",
+      role: "Full Stack Developer (Intern to Full-time)",
       company: "Zversal Private Limited",
       context: "Mohali, India",
-      period: "Jan 2024 – Jun 2024",
-      bullets: ["Contributed to React Native applications and the CI/CD workflows behind their Android and iOS releases."],
+      period: "Jan 2024 – Nov 2025",
+      bullets: [
+        "Built and shipped web and mobile apps for B2B, healthcare and e-commerce clients on Google Play and the App Store, including Prima Childcare, ZBot Conversations and Hissaria Steel; led development of Fayda Hub.",
+        "Built GitHub organisation sync on the GitHub REST API and webhooks; worked on Apollo Federation GraphQL services, Docker deployments, AWS Lambda functions and the CI/CD behind Android and iOS releases.",
+      ],
     },
   ],
 
-  // Page 2. Featured projects get bullets; additional products get a paragraph.
-  featured: [
-    {
-      name: "ExpoPulse",
-      descriptor: "Static analysis and safe auto-fixes for Expo and React Native apps",
-      link: "github.com/sourav2024/expopulse",
-      href: "https://github.com/sourav2024/expopulse",
-      bullets: [
-        "Built a static-analysis CLI with 59 rules across code, assets, dependencies, Expo config, Android and iOS, using Babel AST traversal.",
-        "Implemented safe auto-fixes (atomic writes, backups, path guards) and reporters for terminal, JSON, Markdown, HTML and SARIF 2.1.0, with per-category health scoring.",
-        "Published on npm as a TypeScript pnpm monorepo with 80 Vitest tests and CI on Node 20, 22 and 24.",
-      ],
-      stack: "TypeScript, Babel AST, pnpm monorepo, sharp, Vitest, tsup, Biome",
-    },
-    {
-      name: "ScaleGuard",
-      descriptor: "Scalability audits for Node.js services on PostgreSQL or MySQL",
-      link: "github.com/sourav2024/scale-guard",
-      href: "https://github.com/sourav2024/scale-guard",
-      bullets: [
-        "Built a zero-dependency static scanner that finds connection-pool exhaustion risks, N+1 queries, duplicate PrismaClient instances and transactions that hold connections across network I/O.",
-        "Added a connection-budget calculator based on Prisma's pool formula and Little's law, a PR-diff mode and CI exit codes; output redacts credentials.",
-        "Published on npm and skills.sh as a CLI and Agent Skill for AI coding agents, with 50 tests, CI on Node 18, 20 and 22, and provenance-signed releases.",
-      ],
-      stack: "Node.js (ES modules), node:test, Prisma, PostgreSQL, MySQL",
-    },
-    {
-      name: "Technical SEO MCP",
-      descriptor: "MCP server that gives AI assistants a technical-SEO toolkit (npm: technical-seo-mcp)",
-      link: "github.com/sourav2024/seo-mcp",
-      href: "https://github.com/sourav2024/seo-mcp",
-      bullets: [
-        "Built an MCP server exposing 14 tools to AI assistants: site crawl, Lighthouse, sitemap, robots.txt, structured data, hreflang, caching and AI-crawler access.",
-        "Implemented a concurrent sitemap-seeded crawler with a politeness delay and cancellation, and an SSRF guard that is re-checked on every redirect hop.",
-        "Published on npm with 150 tests, CI on Linux and macOS, and only two runtime dependencies.",
-      ],
-      stack: "Node.js, Model Context Protocol SDK, zod, Lighthouse",
-    },
-  ],
-
-  additional: [
-    {
-      name: "WinterCode",
-      descriptor: "Snowfall and winter color themes for VS Code",
-      link: "VS Code Marketplace",
-      href: "https://marketplace.visualstudio.com/items?itemName=sourav2024.wintercode",
-      text: "VS Code extension built only on supported APIs: a DOM-free canvas snow engine running in webviews (paused when hidden, low-power tier, reduced-motion aware) and three generated color themes checked for WCAG AA contrast. 65 unit and 10 VS Code integration tests.",
-      stack: "TypeScript, VS Code Extension API, Webviews, Canvas 2D, esbuild, node:test",
-    },
+  // Apps that are live on a store today. Own apps first, then team apps with my part in each.
+  // Developer tools and case studies live on the site, not here.
+  apps: [
     {
       name: "AI Vault",
-      descriptor: "Offline-first document vault for Android",
-      link: "Google Play",
-      href: "https://play.google.com/store/apps/details?id=com.souravkashyap.aivault",
-      text: "On-device OCR and PDF text through custom Expo native modules (Kotlin: PdfRenderer, ML Kit; Swift: PDFKit, Vision), SQLite FTS5 search, expiry-date extraction with reminders, and a biometric lock. The release build has no INTERNET permission. Built and released solo.",
-      stack: "React Native, Expo SDK 57, TypeScript, Kotlin, Swift, SQLite, Drizzle ORM, Zustand, Jest",
+      note: "own app, built and released solo",
+      links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.souravkashyap.aivault" }],
+      text: "Offline document vault for Android: on-device OCR and PDF text through custom Kotlin and Swift Expo modules, SQLite FTS5 search, expiry reminders and a biometric lock. The release build has no INTERNET permission.",
     },
     {
       name: "Dabba Dash",
-      descriptor: "Arcade game for Android, rendered in code",
-      link: "Google Play",
-      href: "https://play.google.com/store/apps/details?id=com.souravkashyap.dabbadash",
-      text: "React Native Skia game with a deterministic fixed-step engine and seedable PRNG, a lane planner that guarantees a survivable route, and sprites recorded once as Skia pictures. 60 tests. Built and released solo.",
-      stack: "React Native, Expo SDK 58, TypeScript, React Native Skia, Reanimated, Zustand, Jest",
+      note: "own app, built and released solo",
+      links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.souravkashyap.dabbadash" }],
+      text: "Arcade game in React Native Skia with a deterministic fixed-step engine, a lane planner that guarantees a survivable route, and every sprite and sound generated in code. 60 tests.",
     },
-  ],
-
-  openSource: [
     {
-      label: "npm packages",
+      name: "Truxo Tracker",
+      note: "Truxo driver app",
       links: [
-        { label: "expopulse", href: "https://www.npmjs.com/package/expopulse" },
-        { label: "@expopulse/core", href: "https://www.npmjs.com/package/@expopulse/core" },
-        { label: "scale-guard", href: "https://www.npmjs.com/package/scale-guard" },
-        { label: "technical-seo-mcp", href: "https://www.npmjs.com/package/technical-seo-mcp" },
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=ai.truxo.truxotracker" },
+        { label: "App Store", href: "https://apps.apple.com/us/app/truxo-tracker/id6748335865" },
       ],
+      text: "My part: the Kotlin background-location layer, on-device stop zones, driver chat and the release builds.",
     },
     {
-      label: "VS Code extensions",
-      links: [{ label: "sourav2024.wintercode", href: "https://marketplace.visualstudio.com/items?itemName=sourav2024.wintercode" }],
+      name: "Book CRM",
+      note: "Truxo sales app",
+      links: [
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=ai.truxo.crm" },
+        { label: "App Store", href: "https://apps.apple.com/us/app/book-crm/id6803867238" },
+      ],
+      text: "My part: the in-app voice assistant, plus the Gmail and Calendar screens, email drafts and scheduled sends.",
     },
     {
-      label: "Agent Skills",
-      links: [{ label: "skills.sh/sourav2024", href: "https://www.skills.sh/sourav2024" }],
-    },
-    {
-      label: "Source and releases",
-      links: [{ label: "github.com/sourav2024", href: "https://github.com/sourav2024" }],
+      name: "Fayda Hub",
+      note: "Zversal client app, development lead",
+      links: [
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.fayda.hub" },
+        { label: "App Store", href: "https://apps.apple.com/in/app/fayda-hub/id6482287987" },
+      ],
+      text: "B2B stationery ordering app for wholesalers and retailers on Android and iOS: product catalogue, minimum order quantities and cart.",
     },
   ],
 
