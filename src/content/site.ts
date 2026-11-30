@@ -267,7 +267,7 @@ export const projects: Project[] = [
     tagline: "Truxo's sales CRM for reps on the road, on Android and iOS.",
     context: "Truxo · Aug 2026 — Present",
     owned: "My part: the voice assistant, from speech and turn detection to the confirmation step before it changes anything.",
-    facts: ["Custom turn detection", "Signed, expiring confirmations", "No model keys in the app"],
+    facts: ["Custom turn detection", "Signed, expiring confirmations"],
     architecture: {
       title: "One spoken request, end to end",
       caption: "The model can only call tools. Anything that changes a record waits for the rep to confirm.",

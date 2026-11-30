@@ -75,6 +75,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       suppressHydrationWarning
       data-theme="dark"
+      // Lets Next jump straight to the top of a new page; in-page anchors still scroll smoothly.
+      data-scroll-behavior="smooth"
       className={`${sans.variable} ${serif.variable} ${mono.variable} antialiased`}
     >
       <head>
