@@ -1,7 +1,7 @@
 /**
  * Single source of truth for everything the site says.
  *
- * Rule for editing: every claim here must be checkable — a commit, a public
+ * Rule for editing: every claim here must be checkable against a commit, a public
  * repo, an npm release or a store listing. No invented metrics, user counts
  * or download numbers. Live values (npm versions) come from src/lib/npm.ts.
  */
@@ -9,7 +9,7 @@
 export const profile = {
   name: "Sourav Kashyap",
   role: "Full-Stack Software Engineer",
-  headline: "Full-Stack Software Engineer — TypeScript, Node.js, React Native, production AI and developer tools",
+  headline: "Full-Stack Software Engineer: TypeScript, Node.js, React Native, production AI and developer tools",
   location: "Chandigarh, India",
   timezone: "IST (UTC+5:30)",
   availability: "Open to global remote opportunities and to relocation with employer-sponsored work authorization.",
@@ -27,15 +27,15 @@ export const profile = {
 
 export const hero = {
   eyebrow: "Full-Stack Software Engineer",
-  title: "I build production software across backend, mobile and AI.",
+  title: "I build mobile apps and the backends behind them.",
   lede:
-    "At Truxo I work on a transportation management platform: real-time tracking, payments, and LLM-powered workflows across a Node.js backend, a React web app and two React Native apps. In my own time I publish developer tools that find performance and correctness problems in real codebases.",
+    "My day job is at Truxo, where I work on the driver app, the sales CRM and the Node.js services behind a trucking platform. Lately that has meant GPS tracking that survives a locked phone, and a voice assistant that asks before it changes anything. After work I ship my own things. Two Android apps are on Google Play and four developer tools are public.",
 };
 
 export const about = [
-  "I have been shipping production software since January 2024. I started at Zversal, building web and mobile apps for B2B and e-commerce clients, and since December 2025 I have worked across the whole stack at Truxo: Express and Socket.io services, a React 19 web app, two React Native apps, and the Kotlin underneath them.",
-  "Most of my work sits where systems meet. A phone has to keep reporting its location when it is parked, backgrounded or rebooted. A broker's email has to become a structured load record. A payment provider disconnects halfway through a flow. I like problems where the failure modes matter more than the happy path.",
-  "Outside work I build developer tools: static analysers and MCP servers that help engineers and AI coding agents find real problems in real code. Three are published on npm, each with a test suite, CI and versioned releases. Right now I am going deeper on PostgreSQL internals, distributed systems and AI engineering.",
+  "I started in January 2024 as an intern at Zversal, a studio in Mohali, and went full-time that July. The clients sold stationery, ran a children's clinic or distributed steel, and each of them needed an app. Since December 2025 I have been at Truxo. The stack there runs from Express and Socket.io services through a React 19 web app to two React Native apps, and I work in the Kotlin underneath them too.",
+  "A driver's phone gets locked, shoved in a pocket or rebooted, and it still has to report where the truck is. That one took a Kotlin foreground service. Other weeks it is a broker's email that has to become a load record, or a payment provider that disconnects halfway through a flow. I like this kind of work.",
+  "Outside work I build my own things and release them. AI Vault is a document vault for Android that cannot reach the network, and Dabba Dash is a scooter game where every sprite is drawn in code. There are four developer tools as well, three on npm and one on the VS Code Marketplace. Right now I am studying PostgreSQL internals and distributed systems.",
 ];
 
 /** A real screenshot. Sizes are the file's own pixels, so layout never shifts. */
@@ -66,7 +66,7 @@ export const experience: Experience[] = [
   {
     company: "Truxo",
     role: "Full Stack Developer",
-    period: "Dec 2025 — Present",
+    period: "Dec 2025 – Present",
     context:
       "Transportation management system for trucking carriers and brokers: web platform, driver app and sales CRM.",
     groups: [
@@ -81,8 +81,8 @@ export const experience: Experience[] = [
       {
         title: "AI and voice",
         points: [
-          "Built an email-ingestion pipeline that turns broker emails and rate-confirmation PDFs into load records with LLMs — MIME parsing, SendGrid Inbound Parse, and Gemini/OpenAI failover routed through OpenRouter.",
-          "Built a tool-calling voice assistant for the sales CRM that asks for signed confirmation before it acts and keeps an audit trail; added voice input and spoken replies to the web AI chat.",
+          "Built an email-ingestion pipeline that turns broker emails and rate-confirmation PDFs into load records with LLMs. It covers MIME parsing, SendGrid Inbound Parse, and Gemini/OpenAI failover routed through OpenRouter.",
+          "Built a tool-calling voice assistant for the sales CRM that asks for signed confirmation before it acts and keeps an audit trail. Also added voice input and spoken replies to the web AI chat.",
           "Built a multilingual driver voice agent (English, Punjabi, Spanish) on LiveKit that follows up on missing documents and detention time, with an SMS fallback through Twilio.",
         ],
       },
@@ -90,8 +90,8 @@ export const experience: Experience[] = [
         title: "Backend and real-time",
         points: [
           "Built the load marketplace: a bid state machine, a carrier load board, and syncing of bid replies that arrive by email.",
-          "Replaced polling on the Live Loads board with a shared Redis cache and batched Socket.io room joins; built driver chat with attachments, live read receipts and message translation.",
-          "Integrated Relay payments for fuel and lumper codes end to end — Express services, BullMQ queues, real-time notifications and the driver-facing screens.",
+          "Replaced polling on the Live Loads board with a shared Redis cache and batched Socket.io room joins. Built driver chat with attachments, live read receipts and message translation.",
+          "Integrated Relay payments for fuel and lumper codes end to end: Express services, BullMQ queues, real-time notifications and the driver-facing screens.",
         ],
       },
     ],
@@ -104,14 +104,14 @@ export const experience: Experience[] = [
   {
     company: "Zversal Private Limited",
     role: "Full Stack Developer · Intern → Full-time",
-    period: "Jan 2024 — Nov 2025",
+    period: "Jan 2024 – Nov 2025",
     context:
       "Product and client studio in Mohali, India. Internship from January 2024, full-time from July 2024.",
     groups: [
       {
         title: "Highlights",
         points: [
-          "Built and shipped web and mobile apps for B2B, healthcare and e-commerce clients; led development of Fayda Hub, a B2B stationery ordering app.",
+          "Built and shipped web and mobile apps for B2B, healthcare and e-commerce clients, and led development of Fayda Hub, a B2B stationery ordering app.",
           "Built GitHub organisation sync on the GitHub REST API and webhooks.",
           "Worked on Apollo Federation GraphQL services, Docker deployments, AWS Lambda functions and CI/CD pipelines, including Android and iOS release workflows for React Native apps.",
         ],
@@ -194,7 +194,7 @@ export type Project = {
   links: { label: string; href: string }[];
   /** Optional pipeline diagram. Every step must exist in the real implementation. */
   architecture?: Architecture;
-  /** Real screenshots. "phone" shots sit three across; "wide" shots show the first, with the rest in the viewer. */
+  /** Real screenshots. "phone" shots sit three across, "wide" shots show the first, with the rest in the viewer. */
   gallery?: { kind: "phone" | "wide"; caption: string; shots: Shot[] };
   /** Real terminal output, for tools whose product is text. */
   output?: { caption: string; command: string; text: string };
@@ -210,12 +210,12 @@ export const projectGroups = [
   {
     kind: "app",
     title: "My own apps",
-    note: "Designed, built and released solo. Live on Google Play.",
+    note: "Built and released on my own. Both are on Google Play.",
   },
   {
     kind: "tool",
     title: "Developer tools",
-    note: "Open source, published with tests, CI and versioned releases.",
+    note: "Open source. Each one has tests and CI.",
   },
 ] as const satisfies readonly { kind: Project["kind"]; title: string; note: string }[];
 
@@ -225,7 +225,7 @@ export const projects: Project[] = [
     kind: "work",
     name: "Truxo Tracker",
     tagline: "The driver app of the Truxo transportation management platform, on Android and iOS.",
-    context: "Truxo · Dec 2025 — Present",
+    context: "Truxo · Dec 2025 – Present",
     owned: "My part: the Android background-location layer in Kotlin, driver chat, crash and ANR fixes, and the release builds.",
     facts: ["Kotlin foreground service", "On-device stop zones", "Offline location queue"],
     problem:
@@ -265,7 +265,7 @@ export const projects: Project[] = [
     kind: "work",
     name: "Book CRM",
     tagline: "Truxo's sales CRM for reps on the road, on Android and iOS.",
-    context: "Truxo · Aug 2026 — Present",
+    context: "Truxo · Aug 2026 – Present",
     owned: "My part: the voice assistant, from speech and turn detection to the confirmation step before it changes anything.",
     facts: ["Custom turn detection", "Signed, expiring confirmations"],
     architecture: {
@@ -311,7 +311,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-vault",
-    owned: "Designed, built and released solo, from the native modules to the Play Store listing.",
+    owned: "I built and released this on my own, native modules included.",
     facts: ["No INTERNET permission", "OCR on the phone", "2 native modules, Swift and Kotlin"],
     kind: "app",
     architecture: {
@@ -319,9 +319,9 @@ export const projects: Project[] = [
       caption: "Every step runs on the phone. The release build has no INTERNET permission.",
       steps: [
         { label: "Capture", detail: "Camera scan, PDF import or photos from the library." },
-        { label: "Extract text", detail: "Embedded PDF text via PDFKit or pdfbox; scanned pages via Vision or ML Kit OCR." },
-        { label: "Classify", detail: "Keyword classifier picks the document type; heuristics pull dates, amounts and reference numbers." },
-        { label: "Store", detail: "Files on the filesystem, out of cloud backups; metadata and an FTS5 index in SQLite." },
+        { label: "Extract text", detail: "Embedded PDF text via PDFKit or pdfbox. Scanned pages go through Vision or ML Kit OCR." },
+        { label: "Classify", detail: "A keyword classifier picks the document type, then heuristics pull dates, amounts and reference numbers." },
+        { label: "Store", detail: "Files stay on the filesystem and out of cloud backups. SQLite holds metadata and an FTS5 index." },
         { label: "Use", detail: "Full-text search, expiry reminders as local notifications, behind a biometric lock." },
       ],
     },
@@ -330,13 +330,13 @@ export const projects: Project[] = [
     problem:
       "Insurance policies, warranties and vehicle papers carry expiry dates that are easy to miss, and most scanner apps upload your documents to someone's cloud to read them.",
     built: [
-      "Scan with the camera or import PDFs and photos; text is recognised on the phone, documents are categorised, and expiry dates and amounts are extracted.",
+      "Scan with the camera or import PDFs and photos. The phone reads the text, sorts the document into a category and pulls out expiry dates and amounts.",
       "Reminders before a date arrives, full-text search across every page, a biometric lock, and multi-page documents with a page editor.",
     ],
     decisions: [
-      "The release build has no INTERNET permission, so the app cannot upload anything — privacy enforced by the OS, not by a promise.",
+      "The release build has no INTERNET permission, so the app cannot upload anything. Android enforces the privacy claim for me.",
       "Custom Expo native modules in Swift (PDFKit, Vision) and Kotlin (PdfRenderer, pdfbox, ML Kit) behind one interface, validated on both platforms in a spike before any feature depended on them.",
-      "Documents live on the filesystem and out of cloud backups; SQLite holds only metadata and an FTS5 index.",
+      "Documents live on the filesystem and out of cloud backups. SQLite holds only metadata and an FTS5 index.",
     ],
     stack: ["React Native", "Expo SDK 57", "TypeScript", "Kotlin", "Swift", "SQLite / Drizzle", "Zustand", "Jest"],
     quality: "Unit tests and CI (typecheck, lint, test) · source private",
@@ -358,7 +358,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dabba-dash",
-    owned: "Designed, built and released solo, from the engine to the Play Store listing.",
+    owned: "A solo build. I wrote the engine, drew every sprite in code and published it.",
     facts: ["Fixed 1/120 s step", "6 scooters", "13 achievements", "60 tests"],
     kind: "app",
     name: "Dabba Dash",
@@ -367,12 +367,12 @@ export const projects: Project[] = [
       "Endless runners feel unfair when the spawner can box you in, and they stutter on mid-range phones when every frame re-draws complex sprites. I wanted to build one that is fair by construction and smooth on ordinary Android hardware.",
     built: [
       "A complete game: lane-switching on swipe or tap, traffic and obstacles, deliveries with drop zones, power-ups, six scooters, four upgrades, daily missions and 13 achievements.",
-      "Every sprite is drawn in code with React Native Skia and every sound effect and music loop is synthesised by a script — no third-party art or audio.",
+      "Every sprite is drawn in code with React Native Skia and every sound effect and music loop is synthesised by a script, so there is no third-party art or audio in it.",
     ],
     decisions: [
-      "The simulation is a pure, deterministic engine — one fixed 1/120 s step and a seedable PRNG, with no React, Skia or Math.random inside — so runs are reproducible and testable.",
+      "The simulation is a pure, deterministic engine with one fixed 1/120 s step and a seedable PRNG. There is no React, Skia or Math.random inside it, so a run can be replayed and tested.",
       "A lane planner enforces a fairness rule: whatever spawns, a survivable route always exists.",
-      "Sprites are recorded once as Skia pictures and replayed each frame; a benchmark build logs FPS to logcat and an invincible mode lets a run soak unattended.",
+      "Sprites are recorded once as Skia pictures and replayed each frame. A benchmark build logs FPS to logcat, and an invincible mode lets a run soak unattended.",
     ],
     stack: ["React Native", "Expo SDK 58", "TypeScript", "React Native Skia", "Reanimated", "Zustand", "Jest"],
     quality: "60 tests (engine, collision, spawner fairness, progression) · strict TypeScript · source private",
@@ -395,24 +395,24 @@ export const projects: Project[] = [
   },
   {
     slug: "expopulse",
-    owned: "Designed, built and published solo: 59 rules across six layers of an Expo app.",
+    owned: "Mine from the first rule to the npm release. It has 59 rules now.",
     facts: ["59 rules", "6 layers checked", "5 report formats", "80 tests"],
     kind: "tool",
     architecture: {
       title: "Static-analysis pipeline",
-      caption: "One pass from project files to a scored report; fixes are a separate, explicit command.",
+      caption: "One pass from project files to a scored report. Fixes are a separate command you run on purpose.",
       steps: [
         { label: "Discover", detail: "Config via cosmiconfig, project files via fast-glob, with a results cache." },
         { label: "Parse", detail: "Babel AST for code, sharp for image metadata, plus app config, Gradle, manifest and Info.plist." },
         { label: "Run rules", detail: "59 rules across code, assets, dependencies, Expo config, Android and iOS." },
-        { label: "Score", detail: "Weighted per-category health scores; repeated findings are damped, absent layers are N/A." },
-        { label: "Report or fix", detail: "Terminal, JSON, Markdown, HTML or SARIF 2.1.0; fixes use a backup and an atomic write." },
+        { label: "Score", detail: "Weighted health scores per category. Repeated findings are damped and absent layers are N/A." },
+        { label: "Report or fix", detail: "Terminal, JSON, Markdown, HTML or SARIF 2.1.0. Fixes use a backup and an atomic write." },
       ],
     },
     name: "ExpoPulse",
     tagline: "Static analysis and safe auto-fixes for Expo and React Native apps.",
     problem:
-      "Expo apps fail store review, ship oversized bundles or carry misconfigured native code for reasons that hide across JavaScript, assets, app config, Gradle files and Info.plist — places a code review rarely looks at together.",
+      "Expo apps fail store review, ship oversized bundles or carry misconfigured native code for reasons that hide across JavaScript, assets, app config, Gradle files and Info.plist. A code review rarely looks at all of those together.",
     built: [
       "A CLI (analyze, doctor, fix, compare, report) with 59 rules across code, assets, dependencies, Expo config, Android and iOS.",
       "Reporters for the terminal, JSON, Markdown, HTML and SARIF 2.1.0, plus per-category health scores.",
@@ -458,13 +458,13 @@ ANDROID (10)
   },
   {
     slug: "technical-seo-mcp",
-    owned: "Designed, built and published solo: 14 tools an AI assistant can run against a live site, with no API keys.",
+    owned: "I wrote all 14 tools, and none of them needs an API key.",
     facts: ["14 MCP tools", "2 runtime dependencies", "150 tests"],
     kind: "tool",
     name: "Technical SEO MCP",
     tagline: "An MCP server that gives AI assistants a working technical-SEO toolkit.",
     problem:
-      "AI assistants can talk about SEO but cannot check a live site. This server gives them tools that actually fetch, crawl and measure — without API keys.",
+      "AI assistants can talk about SEO but cannot check a live site. This server gives them tools that fetch, crawl and measure, with no API keys.",
     built: [
       "14 MCP tools: full audit, site crawl, Lighthouse, rendering, HTTPS, page essentials, caching, sitemap, robots.txt, structured data, hreflang, URL structure, keyword placement and AI-crawler access.",
       "Reports as Markdown, JSON or a standalone HTML file.",
@@ -493,7 +493,7 @@ ANDROID (10)
   },
   {
     slug: "scale-guard",
-    owned: "Designed, built and published solo: a read-only scanner where every finding carries file:line evidence.",
+    owned: "A solo project. Every finding it reports comes with a file and a line number.",
     facts: ["0 runtime dependencies", "50 tests", "CI on Node 18, 20, 22"],
     kind: "tool",
     architecture: {
@@ -502,7 +502,7 @@ ANDROID (10)
       steps: [
         { label: "Repository", detail: "A repo path, or only the files changed since a git ref in PR mode." },
         { label: "Static scan", detail: "Pool config, PrismaClient instances, queue workers, transactions, loops, polling, process model." },
-        { label: "Ranked leads", detail: "Findings with file:line evidence, ranked by severity per deployable; credentials redacted." },
+        { label: "Ranked leads", detail: "Findings with file:line evidence, ranked by severity per deployable, with credentials redacted." },
         { label: "Connection budget", detail: "Prisma's pool formula and Little's law size the pool, optionally straight from scan output." },
         { label: "Agent or CI", detail: "Markdown or JSON for a coding agent to verify, or an exit code that gates CI." },
       ],
@@ -514,7 +514,7 @@ ANDROID (10)
     built: [
       "A zero-dependency static scanner for pool config, duplicate PrismaClient instances, queue-worker concurrency, transactions with external I/O, queries inside loops, unbounded findMany and polling.",
       "A connection-budget calculator based on Prisma's default pool formula and Little's law, which can read its input straight from scan output.",
-      "Installs as an Agent Skill for Claude Code and Codex; PR mode (--changed-since) and --fail-on exit codes for CI.",
+      "Installs as an Agent Skill for Claude Code and Codex. For CI there is a PR mode (--changed-since) and --fail-on exit codes.",
     ],
     decisions: [
       "Read-only by design: it never prints .env values and redacts credentials in output.",
@@ -556,16 +556,16 @@ calls._
   },
   {
     slug: "wintercode",
-    owned: "Designed, built and published solo: snow in VS Code without patching VS Code.",
+    owned: "I built it on my own to get snow in VS Code without patching VS Code.",
     facts: ["3 themes", "9 commands", "15 settings", "75 tests"],
     kind: "tool",
     architecture: {
       title: "Where the snow runs",
       caption: "The extension host never animates: it only sends a message when a setting changes.",
       steps: [
-        { label: "Settings", detail: "15 settings validated and clamped; commands, status bar and live-preview pickers write them." },
+        { label: "Settings", detail: "15 settings, validated and clamped. Commands, the status bar and the live-preview pickers write them." },
         { label: "Extension host", detail: "One hub pushes the config to every snow surface and routes their messages." },
-        { label: "Webviews", detail: "Snow Globe view and Snow Window tab, under a nonce-locked CSP; hidden views run no page at all." },
+        { label: "Webviews", detail: "Snow Globe view and Snow Window tab, under a nonce-locked CSP. Hidden views run no page at all." },
         { label: "Snow engine", detail: "DOM-free TypeScript with a seeded PRNG: depth layers, gusting wind, storms, settling snow." },
         { label: "Canvas", detail: "Pre-rendered flake sprites, capped pixel density, FPS tiers and a low-power fallback." },
       ],
@@ -576,12 +576,12 @@ calls._
       "Extensions that put snow over the editor patch VS Code's own installation files, which makes VS Code report a corrupted install and breaks on every update. I wanted the same atmosphere using only the supported extension API, at no cost to typing.",
     built: [
       "A Snow Globe view and a full-size Snow Window with depth-layered flakes, gusting wind, four intensities, Snowstorm Mode and snow that settles in a thin, self-melting layer.",
-      "Three color themes generated from one palette file; the test suite checks every syntax color for WCAG AA contrast against the editor background.",
+      "Three color themes generated from one palette file. The test suite checks every syntax color for WCAG AA contrast against the editor background.",
       "Nine commands, live preview in the theme and intensity pickers, a status-bar toggle and a getting-started walkthrough.",
     ],
     decisions: [
       "Snow lives in webviews beside the code, never over it: VS Code has no supported overlay API, so the extension can't interfere with typing, scrolling or selection.",
-      "Animation runs in the webview's renderer process and stops completely while snow is off, motion is reduced or the view is hidden; Auto quality drops to a low-power tier if frames get expensive.",
+      "Animation runs in the webview's renderer process and stops completely while snow is off, motion is reduced or the view is hidden. Auto quality drops to a low-power tier if frames get expensive.",
       "A manifest test cross-checks every contributed command, setting, default and range in package.json against the code.",
     ],
     stack: ["TypeScript", "VS Code Extension API", "Webviews", "Canvas 2D", "esbuild", "node:test", "@vscode/test-electron"],
@@ -639,12 +639,12 @@ export const expertise = [
   {
     area: "Frontend engineering",
     items: ["React 19", "Next.js", "Redux Toolkit", "TanStack Table", "Tailwind CSS"],
-    evidence: "TMS web app at Truxo; this site.",
+    evidence: "The TMS web app at Truxo, and this site.",
   },
   {
     area: "Mobile engineering",
     items: ["React Native", "Expo & EAS", "Kotlin modules", "Swift modules", "Crashlytics"],
-    evidence: "Background location in a driver app; on-device OCR in AI Vault; a Skia game in Dabba Dash.",
+    evidence: "Background location in a driver app, on-device OCR in AI Vault and a Skia game in Dabba Dash.",
   },
   {
     area: "Data",
@@ -659,14 +659,14 @@ export const expertise = [
   {
     area: "AI and developer tooling",
     items: ["OpenAI", "Gemini", "OpenRouter", "Tool-calling agents", "LiveKit voice", "MCP servers", "Babel AST"],
-    evidence: "LLM pipelines and voice agents at work; MCP servers and static analysers in public.",
+    evidence: "LLM pipelines and voice agents at work, MCP servers and static analysers in public.",
   },
 ];
 
 export const education = {
   degree: "B.Tech, Computer Science and Engineering",
   school: "Guru Nanak Dev University Regional Campus, Gurdaspur",
-  period: "2020 — 2024",
+  period: "2020 – 2024",
 };
 
 export const interests = [
