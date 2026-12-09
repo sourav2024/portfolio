@@ -8,19 +8,27 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "resume": "node resume/build.mjs"
+    "resume": "node resume/build.mjs",
+    "avatar:voice": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/avatar/voice.mjs",
+    "avatar:model": "uv run -q --python 3.12 --with numpy --with scikit-image scripts/avatar/build-character.py /tmp/sourav.raw.glb && npx --yes @gltf-transform/cli@4 optimize /tmp/sourav.raw.glb public/avatar/sourav.glb --compress meshopt --simplify false --join false --palette false --instance false --prune false --flatten false --texture-compress false",
+    "avatar:import": "sh scripts/avatar/import-model.sh",
+    "avatar:clone": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/avatar/clone-voice.mjs"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "lucide-react": "^1.80.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "three": "^0.182.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.182.0",
     "docx": "^9.16.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",

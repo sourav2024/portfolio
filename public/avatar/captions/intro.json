@@ -1,0 +1,22 @@
+[
+ {
+  "start": 0.0,
+  "end": 0.25,
+  "text": "Hey!"
+ },
+ {
+  "start": 0.25,
+  "end": 1.91,
+  "text": "I'm Sourav Kashyap."
+ },
+ {
+  "start": 1.91,
+  "end": 8.78,
+  "text": "I'm a Full-Stack Software Engineer who enjoys building products, solving interesting engineering problems, and experimenting with new technologies."
+ },
+ {
+  "start": 8.78,
+  "end": 10.0,
+  "text": "Welcome to my portfolio!"
+ }
+]

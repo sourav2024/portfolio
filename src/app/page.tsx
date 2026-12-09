@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, Download, FileText, Mail } from "lucide-react"
 import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { MeetSouravLauncher } from "@/components/meet-sourav/meet-sourav-launcher";
 import { Gallery } from "@/components/gallery";
 import { NpmLive, ProjectCard } from "@/components/project";
 import { Section } from "@/components/section";
@@ -22,6 +23,7 @@ import {
   projects,
   type Experience,
 } from "@/content/site";
+import { avatarManifest } from "@/lib/avatar";
 import { photoSrc, resumeHref } from "@/lib/site";
 
 const teamApps = experience.flatMap((job) => job.apps ?? []).length;
@@ -243,6 +245,7 @@ function Hero() {
                 Download résumé <Download className="size-4" aria-hidden />
               </ButtonLink>
             ) : null}
+            <MeetSouravLauncher manifest={avatarManifest} name={profile.name} />
           </div>
 
           <ul className="rise rise-4 mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">

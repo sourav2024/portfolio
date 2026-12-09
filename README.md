@@ -4,7 +4,7 @@
 
 Personal site of Sourav Kashyap: full-stack software engineer (TypeScript, Node.js, React Native, production AI and developer tools).
 
-Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Lucide icons. No other runtime dependencies, no analytics, no secrets.
+Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · Lucide icons. three.js, React Three Fiber and drei are used by Meet Sourav only and load when it is opened. No analytics, no secrets.
 
 ## Develop
 
@@ -25,7 +25,13 @@ npm run build && npm start
 | `src/lib/site.ts` | Canonical URL resolution; the portrait and résumé links render only when their files exist in `public/`. |
 | `src/app/` | Home page, 404, `sitemap.xml`, `robots.txt`, generated Open Graph image, portrait favicon (`icon.png`, `apple-icon.png`, `favicon.ico`), JSON-LD `Person` in the layout. |
 | `src/app/projects/[slug]/` | One case-study page per project, prerendered from `projects` in the content file, each with its own Open Graph image. |
+| `src/data/avatarScripts.ts` | What the Meet Sourav avatar says: chapters, gestures, links. |
+| `src/components/meet-sourav/`, `public/avatar/`, `scripts/avatar/` | The Meet Sourav overlay, its audio and mouth-cue files, and the script that generates them. See [docs/meet-sourav.md](docs/meet-sourav.md). |
 | `public/projects/<slug>/` | Genuine project images as numbered WebP files: public store screenshots, a generated report, extension captures. Team apps use only what is on their public store listings. |
+
+### Meet Sourav
+
+The hero's "Meet Sourav" button opens an animated character that narrates five short chapters. The character is a photo-derived avatar export that a script grooms and dresses (`npm run avatar:import -- model.glb` writes `public/avatar/sourav.glb`), and the voice is a clone of Sourav's own voice generated on his machine (`npm run avatar:clone`), not a recording. [docs/meet-sourav.md](docs/meet-sourav.md) covers the model requirements, the voice pipeline (`npm run avatar:voice`), and how the lip-sync works.
 
 ### Résumé
 

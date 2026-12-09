@@ -14,12 +14,16 @@ const buttonVariants = {
   secondary: "border border-line-strong text-fg hover:border-muted hover:bg-surface",
 } as const;
 
+/** The button look, for a real <button>. Links use ButtonLink. */
+export const buttonClass = (variant: keyof typeof buttonVariants = "secondary") =>
+  `${buttonBase} ${buttonVariants[variant]}`;
+
 export function ButtonLink({
   variant = "secondary",
   className = "",
   ...props
 }: ComponentProps<"a"> & { variant?: keyof typeof buttonVariants }) {
-  return <a className={`${buttonBase} ${buttonVariants[variant]} ${className}`} {...props} />;
+  return <a className={`${buttonClass(variant)} ${className}`} {...props} />;
 }
 
 /** Inline text link that leaves the site; the arrow and SR hint are built in. */
